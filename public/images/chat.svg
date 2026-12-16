@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="Abstract chat bubbles">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#g)"/>
+  <rect x="72" y="112" width="300" height="72" rx="20" fill="rgba(255,255,255,0.14)"/>
+  <rect x="268" y="216" width="300" height="72" rx="20" fill="rgba(255,255,255,0.24)"/>
+  <rect x="72" y="320" width="220" height="56" rx="18" fill="rgba(255,255,255,0.1)"/>
+</svg>

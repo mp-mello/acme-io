@@ -1,0 +1,16 @@
+# Managed by the Mello platform. At site creation the platform overwrites this
+# file with the real workflow: on every push to main it builds the site with
+# `npx nuxt generate` and deploys .output/public to Bunny using the
+# BUNNYNET_API_KEY secret. Do not modify it in a generated site.
+#
+# This checked-in copy is only a valid placeholder for the template repo.
+name: Bunny Sites
+
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This workflow is replaced by the Mello platform at site creation."

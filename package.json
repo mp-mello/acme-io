@@ -1,0 +1,62 @@
+{
+  "name": "mello-site-template",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": "^22.21.0 || ^24.11.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "test": "vitest run",
+    "typecheck": "vue-tsc -b",
+    "check:content": "node scripts/check-content.mjs",
+    "lighthouse": "lhci autorun",
+    "icons": "pwa-assets-generator --preset minimal public/logo.svg"
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 113",
+    "safari >= 16.4"
+  ],
+  "dependencies": {
+    "@mello-sdk/analytics": "^0.1.13",
+    "@mello-sdk/site-shell": "0.1.0",
+    "@nuxt/image": "^2.2.1",
+    "@nuxtjs/mdc": "^0.23.4",
+    "@ui-sdk/core": "0.1.0-beta.14",
+    "@ui-sdk/vue": "0.1.0-beta.14",
+    "@vicons/fluent": "^0.13.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.1.0",
+    "nuxt": "^4.4.8",
+    "vue": "^3.5.27",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.16.1",
+    "@nuxt/devtools": "4.3.0",
+    "@nuxt/kit": "^4.4.8",
+    "@nuxt/test-utils": "^4.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^26.0.0",
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "@vue/test-utils": "^2.6.0",
+    "axe-core": "^4.14.1",
+    "happy-dom": "^21.0.4",
+    "jiti": "^2.7.0",
+    "puppeteer-core": "^26.1.0",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3",
+    "vite-plugin-vue-tracer": "1.7.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
+  }
+}

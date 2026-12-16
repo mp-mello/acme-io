@@ -1,0 +1,20 @@
+// The platform overwrites this file at site creation. Site names must match
+// the Bunny zone names: "<slug>" and "<slug>-preview" (never the display name).
+{
+  "sites": {
+    "your-site": {
+      "name": "your-site",
+      "build": "npx nuxt generate",
+      "dir": ".output/public",
+      "framework": "nuxt",
+      "spa": true
+    },
+    "your-site-preview": {
+      "name": "your-site-preview",
+      "build": "npx nuxt generate",
+      "dir": ".output/public",
+      "framework": "nuxt",
+      "spa": true
+    }
+  }
+}

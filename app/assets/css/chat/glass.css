@@ -1,0 +1,12 @@
+/* Glass: frosted, more translucent, larger radii. Palette comes from the color mode. */
+[data-chat-style="glass"] {
+  --chat-alpha: 0.55;
+  --chat-panel-blur: var(--theme-blur, 28px);
+  --chat-radius: var(--theme-radius, 24px);
+  --chat-radius-sm: 16px;
+  --chat-chip-radius: 999px;
+}
+
+[data-chat-style="glass"][data-density="compact"] {
+  --chat-radius-sm: 12px;
+}

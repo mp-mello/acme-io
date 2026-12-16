@@ -1,0 +1,75 @@
+/* Color mode: follows the visitor's OS preference by default (data-color-mode="system"),
+   or can be forced with data-color-mode="light" | "dark" from site.style.ts. */
+[data-color-mode="light"],
+[data-color-mode="system"] {
+  --chat-canvas: #f4f6fb;
+  --chat-text: #0b1220;
+  --chat-muted: #4b5565;
+  --chat-surface: 255, 255, 255;
+  --chat-panel-border: rgba(15, 23, 42, 0.1);
+  --chat-panel-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.35);
+  --chat-chip-bg: rgba(255, 255, 255, 0.7);
+  --chat-chip-border: rgba(15, 23, 42, 0.14);
+  --chat-card-bg: rgba(255, 255, 255, 0.8);
+  --chat-card-border: rgba(15, 23, 42, 0.1);
+  --chat-bubble-bg: rgba(255, 255, 255, 0.85);
+  --chat-user-bubble-bg: var(--brand-primary);
+  --chat-user-bubble-text: #ffffff;
+  --chat-accent: var(--brand-primary);
+  --chat-accent-contrast: #ffffff;
+  --chat-ring: var(--brand-secondary);
+  --chat-scrollbar: rgba(15, 23, 42, 0.28);
+
+  color-scheme: light;
+}
+
+[data-color-mode="dark"] {
+  --chat-canvas: #0a0a0b;
+  --chat-text: #f5f6f8;
+  --chat-muted: #a1a7b3;
+  --chat-surface: 24, 25, 28;
+  --chat-panel-border: rgba(255, 255, 255, 0.1);
+  --chat-panel-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.8);
+  --chat-chip-bg: rgba(255, 255, 255, 0.08);
+  --chat-chip-border: rgba(255, 255, 255, 0.16);
+  --chat-card-bg: rgba(255, 255, 255, 0.05);
+  --chat-card-border: rgba(255, 255, 255, 0.12);
+  --chat-bubble-bg: rgba(255, 255, 255, 0.08);
+  --chat-user-bubble-bg: var(--brand-primary);
+  --chat-user-bubble-text: #ffffff;
+  --chat-accent: var(--brand-primary);
+  --chat-accent-contrast: #ffffff;
+  --chat-ring: var(--brand-primary);
+  --chat-scrollbar: rgba(255, 255, 255, 0.28);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-color-mode="system"] {
+    --chat-canvas: #0a0a0b;
+    --chat-text: #f5f6f8;
+    --chat-muted: #a1a7b3;
+    --chat-surface: 24, 25, 28;
+    --chat-panel-border: rgba(255, 255, 255, 0.1);
+    --chat-panel-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.8);
+    --chat-chip-bg: rgba(255, 255, 255, 0.08);
+    --chat-chip-border: rgba(255, 255, 255, 0.16);
+    --chat-card-bg: rgba(255, 255, 255, 0.05);
+    --chat-card-border: rgba(255, 255, 255, 0.12);
+    --chat-bubble-bg: rgba(255, 255, 255, 0.08);
+    --chat-user-bubble-bg: var(--brand-primary);
+    --chat-user-bubble-text: #ffffff;
+    --chat-accent: var(--brand-primary);
+    --chat-accent-contrast: #ffffff;
+    --chat-ring: var(--brand-primary);
+    --chat-scrollbar: rgba(255, 255, 255, 0.28);
+
+    color-scheme: dark;
+  }
+}
+
+/* Variants only add surface character; the palette comes from the color mode. */
+[data-color-mode] {
+  --chat-panel-bg: rgba(var(--chat-surface), var(--chat-alpha, 0.55));
+}

@@ -1,0 +1,391 @@
+/* Hero gallery presets (app/components/hero/presets/).
+   Every preset fills the hero surface and reads the same theme tokens as the
+   stock hero, so branding, light/dark mode and density keep working. */
+
+.hero-zone--preset {
+  padding: 0;
+}
+
+.hero-zone__media--preset {
+  position: absolute;
+  inset: 0;
+}
+
+/* Shared frame ------------------------------------------------------------- */
+
+.hero-preset {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  width: 100%;
+  height: 100%;
+  padding: clamp(4rem, 12vh, 7rem) clamp(1.25rem, 6vw, 5rem) clamp(7rem, 20vh, 11rem);
+  overflow: hidden;
+  color: var(--chat-text);
+}
+
+.hero-preset__copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  max-width: 46rem;
+}
+
+.hero-preset__eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chat-text) 72%, transparent);
+}
+
+.hero-preset__title {
+  margin: 0;
+  font-size: clamp(2.1rem, 6vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-preset__summary {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: color-mix(in srgb, var(--chat-text) 82%, transparent);
+}
+
+.hero-preset__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.hero-preset__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.35rem;
+  border: 0;
+  border-radius: var(--chat-chip-radius);
+  background: var(--chat-accent);
+  color: var(--chat-accent-contrast);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hero-preset__cta:hover {
+  filter: brightness(1.06);
+}
+
+.hero-preset__cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Media slots -------------------------------------------------------------- */
+
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--chat-text) 6%, transparent);
+}
+
+.hero-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-visual__fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 6rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-primary) 26%, transparent),
+    color-mix(in srgb, var(--brand-secondary) 20%, transparent)
+  );
+}
+
+/* Centered ----------------------------------------------------------------- */
+
+.hero-preset--centered .hero-preset__copy {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Full-bleed image --------------------------------------------------------- */
+
+.hero-preset--media {
+  align-content: end;
+  color: #ffffff;
+  text-shadow: 0 1px 24px rgba(4, 8, 16, 0.55);
+}
+
+.hero-preset--media[data-align="center"] {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.hero-preset--media[data-align="center"] .hero-preset__copy {
+  justify-items: center;
+  margin-inline: auto;
+}
+
+.hero-preset--media .hero-preset__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-preset--media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to top, rgba(4, 8, 16, 0.72), rgba(4, 8, 16, 0.18));
+  pointer-events: none;
+}
+
+.hero-preset--media[data-overlay="strong"]::after {
+  background: linear-gradient(to top, rgba(4, 8, 16, 0.88), rgba(4, 8, 16, 0.4));
+}
+
+.hero-preset--media[data-overlay="none"]::after {
+  display: none;
+}
+
+.hero-preset--media .hero-preset__eyebrow {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-preset--media .hero-preset__summary {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Split and product -------------------------------------------------------- */
+
+.hero-preset--split,
+.hero-preset--product {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.hero-preset--split[data-align="right"] .hero-preset__copy {
+  order: 2;
+}
+
+.hero-preset--split[data-align="right"] .hero-preset__visual {
+  order: 1;
+}
+
+.hero-preset__visual {
+  min-height: clamp(14rem, 38vh, 26rem);
+  border-radius: var(--chat-radius);
+}
+
+.hero-preset__price {
+  margin: 0.25rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--chat-muted);
+}
+
+/* Announcement ------------------------------------------------------------- */
+
+.hero-preset--badge .hero-preset__copy {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.hero-preset__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--chat-chip-border);
+  border-radius: var(--chat-chip-radius);
+  background: var(--chat-chip-bg);
+  color: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Stats -------------------------------------------------------------------- */
+
+.hero-preset__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.25rem, 5vw, 3.5rem);
+  margin-top: 1.5rem;
+}
+
+.hero-preset__stat {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.hero-preset__stat-value {
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hero-preset__stat-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chat-muted);
+}
+
+/* Gallery ------------------------------------------------------------------ */
+
+.hero-preset__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  height: clamp(8rem, 22vh, 15rem);
+}
+
+.hero-preset__gallery-item {
+  height: 100%;
+  border-radius: var(--chat-radius-sm);
+}
+
+/* Showcase ----------------------------------------------------------------- */
+
+.hero-preset--showcase {
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+}
+
+.hero-preset--showcase .hero-preset__copy {
+  justify-items: center;
+  margin-inline: auto;
+}
+
+.hero-preset__showcase {
+  width: 100%;
+  max-width: 60rem;
+  height: clamp(10rem, 30vh, 22rem);
+  border: 1px solid var(--chat-panel-border);
+  border-radius: var(--chat-radius);
+  box-shadow: var(--chat-panel-shadow);
+}
+
+/* Logo strip --------------------------------------------------------------- */
+
+.hero-preset--logos {
+  align-content: center;
+}
+
+.hero-preset__logos {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hero-preset__logos-caption {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chat-muted);
+}
+
+.hero-preset__logos-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.hero-preset__logo {
+  width: 7rem;
+  height: 2.25rem;
+  opacity: 0.75;
+}
+
+.hero-preset__logo .hero-visual__fallback {
+  min-height: 0;
+}
+
+/* Ask box ------------------------------------------------------------------ */
+.hero-preset__ask {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 42rem;
+  padding: 0.5rem;
+  border: 1px solid var(--chat-chip-border);
+  border-radius: calc(var(--chat-radius) + 6px);
+  background: var(--chat-card-bg);
+  box-shadow: var(--chat-panel-shadow);
+}
+
+.hero-preset__ask:focus-within {
+  outline: 2px solid var(--chat-ring);
+  outline-offset: 2px;
+}
+
+.hero-preset__ask-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.hero-preset__ask-input:focus {
+  outline: none;
+}
+
+.hero-preset__note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--chat-muted);
+}
+
+/* Small screens ------------------------------------------------------------ */
+
+@media (max-width: 720px) {
+  .hero-preset {
+    padding-inline: 1.25rem;
+  }
+
+  .hero-preset--split,
+  .hero-preset--product {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-preset--split[data-align="right"] .hero-preset__copy,
+  .hero-preset--split[data-align="right"] .hero-preset__visual {
+    order: initial;
+  }
+
+  .hero-preset__visual {
+    min-height: 10rem;
+  }
+
+  .hero-preset__ask {
+    flex-direction: column;
+  }
+}

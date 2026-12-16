@@ -1,0 +1,12 @@
+/* Solid: more opaque surfaces, tighter radii. Palette comes from the color mode. */
+[data-chat-style="solid"] {
+  --chat-alpha: 0.92;
+  --chat-panel-blur: 16px;
+  --chat-radius: 20px;
+  --chat-radius-sm: 14px;
+  --chat-chip-radius: 999px;
+}
+
+[data-chat-style="solid"][data-density="compact"] {
+  --chat-radius-sm: 12px;
+}
