@@ -1,16 +1,75 @@
-# Managed by the Mello platform. At site creation the platform overwrites this
-# file with the real workflow: on every push to main it builds the site with
-# `npx nuxt generate` and deploys .output/public to Bunny using the
-# BUNNYNET_API_KEY secret. Do not modify it in a generated site.
-#
-# This checked-in copy is only a valid placeholder for the template repo.
-name: Bunny Sites
+name: Deploy Mello Site
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  placeholder:
+  deploy-preview:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - run: echo "This workflow is replaced by the Mello platform at site creation."
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build static site
+        run: npx nuxt generate
+        env:
+          MELLO_SITE_TOKEN: ${{ secrets.MELLO_SITE_TOKEN }}
+          MELLO_API_ORIGIN: ${{ secrets.MELLO_API_ORIGIN }}
+          MELLO_SITE_URL: ${{ secrets.MELLO_SITE_URL }}
+          MELLO_ANALYTICS_KEY: ${{ secrets.MELLO_ANALYTICS_KEY }}
+          MELLO_ANALYTICS_CONFIG_ID: ${{ secrets.MELLO_ANALYTICS_CONFIG_ID }}
+
+      - name: Install Bunny CLI
+        run: npm install -g @bunny.net/cli
+
+      - name: Deploy preview
+        run: bunny sites deploy .output/public --site acme-io-preview
+        env:
+          BUNNYNET_API_KEY: ${{ secrets.BUNNYNET_API_KEY }}
+
+  deploy-production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build static site
+        run: npx nuxt generate
+        env:
+          MELLO_SITE_TOKEN: ${{ secrets.MELLO_SITE_TOKEN }}
+          MELLO_API_ORIGIN: ${{ secrets.MELLO_API_ORIGIN }}
+          MELLO_SITE_URL: ${{ secrets.MELLO_SITE_URL }}
+          MELLO_ANALYTICS_KEY: ${{ secrets.MELLO_ANALYTICS_KEY }}
+          MELLO_ANALYTICS_CONFIG_ID: ${{ secrets.MELLO_ANALYTICS_CONFIG_ID }}
+
+      - name: Install Bunny CLI
+        run: npm install -g @bunny.net/cli
+
+      - name: Deploy production
+        run: bunny sites deploy .output/public --site acme-io
+        env:
+          BUNNYNET_API_KEY: ${{ secrets.BUNNYNET_API_KEY }}

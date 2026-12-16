@@ -1,0 +1,17 @@
+form_id: contact
+title: Contact us
+fields:
+  - name: name
+    label: Your name
+    type: text
+    required: true
+  - name: email
+    label: Email
+    type: email
+    required: true
+  - name: message
+    label: Message
+    type: textarea
+    required: true
+submit_action: signal
+success_message: Thank you! We'll get back to you soon.

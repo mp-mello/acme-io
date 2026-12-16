@@ -1,16 +1,17 @@
-// The platform overwrites this file at site creation. Site names must match
-// the Bunny zone names: "<slug>" and "<slug>-preview" (never the display name).
 {
+  // Bunny CLI configuration for site deployment
+  // See: https://bunny.net/docs/cli/bunny-sites
+
   "sites": {
-    "your-site": {
-      "name": "your-site",
+    "acme-io": {
+      "name": "acme-io",
       "build": "npx nuxt generate",
       "dir": ".output/public",
       "framework": "nuxt",
       "spa": true
     },
-    "your-site-preview": {
-      "name": "your-site-preview",
+    "acme-io-preview": {
+      "name": "acme-io-preview",
       "build": "npx nuxt generate",
       "dir": ".output/public",
       "framework": "nuxt",

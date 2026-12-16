@@ -1,6 +1,5 @@
-# Build your Mello site
+# Acme Dental
 
-Ask anything about creating, customizing and publishing your site.
+A chat-first website built with Mello
 
-<!-- The first paragraph becomes the summary shown in chat and on the page. -->
-<!-- Keep the title short: it is the hero heading and the chat's welcome title. -->
+<!-- Rendered in the hero section of the site. -->
